@@ -704,11 +704,13 @@ The `Cite2Urn` class provides the following instance methods. All manipulation m
 
 `Cite2Urn.dropSubRef()` - Returns a `Cite2Urn` identical to `this` but with a `.subRef` property `null`. Under the urn-matching rules for `Cite2Urn` objects, the return URN would match `this`, but `this` does not match the return URN.
 
-<!-- Implemented/Tested to here. -->
 
 `Cite2Urn.addSelector(selectorString: String)` - Returns a `Cite2Urn` with `selectorString` as the value of its `.selector` property. Throws a `Cite2UrnError` if `this` already has a non-`null` value for its `.selector` property. Under the urn-matching rules for `Cite2Urn` objects, `this` would match the return URN, but the return URN does not match `this`.
 
-`Cite2Urn.addSubRef(subRefString: String)` - Returns a `Cite2Urn` with `subRefString` as the value of its `.subRef` property. Throws a `Cite2UrnError` if `this` already has a non-`null` value for its `.subRef` property. Throws a `Cite2UrnError` if `this.isRange() == true`. Under the urn-matching rules for `Cite2Urn` objects, `this` would match the return URN, but the return URN does not match `this`.
+<!-- Implemented/Tested to here. -->
+
+`Cite2Urn.addSubRef(subRefString: String)` - Returns a `Cite2Urn` with `subRefString` as the value of its `.subRef` property. Throws a `Cite2UrnError` if `this` already has a non-`null` value for its `.subRef` property. Throws a `Cite2UrnError` if `this` has a `null` Selector. Throws a `Cite2UrnError` if `this.isRange() == true`. Under the urn-matching rules for `Cite2Urn` objects, `this` would match the return URN, but the return URN does not match `this`.
+
 
 #### `Cite2Urn` Range-specific Manipulation
 
@@ -718,4 +720,4 @@ The `Cite2Urn` class provides the following instance methods. All manipulation m
 
 `Cite2Urn.rangeTo` / `Cite2Urn.rangeEnd()` -  Returns a `Cite2Urn` pointing to the ending object of a range of objects identified by a range-URN. The equivalent of `this.splitRange()[1]`. Throws a `Cite2UrnError` if `this.isRange() != true`. Synonyms provided for historical reasons; `.rangeEnd()` is preferred as it makes inclusivity explicit.
 
-`Cite2Urn.makeRange(other: Cite2Urn)` - Returns a range-`Cite2Urn` by taking the `.selector` property value of `this` and the `.selector` property value of `other`, joining them with a hyphen, and returning a `Cite2Urn` with the resulting hyphenated string as the value of property `.selector`. Any values for property `.subRef` on `this` or `other` are discarded, as range-URNs may not have sub-references. Throws a `Cite2UrnError` if `this` and `other` do not have identical collection-hierarchies.
+`Cite2Urn.makeRange(other: Cite2Urn)` - Returns a range-`Cite2Urn` by taking the `.selector` property value of `this` and the `.selector` property value of `other`, joining them with a hyphen, and returning a `Cite2Urn` with the resulting hyphenated string as the value of property `.selector`. Any values for property `.subRef` on `this` or `other` are discarded, as range-URNs may not have sub-references. Throws a `Cite2UrnError` if `this` and `other` do not have identical collection-hierarchies. Throws a `Cite2UrnError` if `this` **or** `other` is a range-URN.

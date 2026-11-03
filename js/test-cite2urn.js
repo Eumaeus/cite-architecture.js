@@ -706,6 +706,47 @@ testMethod(testCount, testUrn4a, `addSelector("12v")`, testUrn4a.addSelector("12
 // addSubRef()
 targetElement.innerHTML += `<h3>Cite2Urn.addSubRef()</h3>`;
 
+var testUrn2a = new Cite2Urn("urn:cite2:hmt:msA.2019:12r-13v");
+var testUrn3a = new Cite2Urn("urn:cite2:hmt:msA.2019:12r@1,2,3");
+var testUrn3b = new Cite2Urn("urn:cite2:hmt:msA.2019:");
+var testUrn3c = new Cite2Urn("urn:cite2:hmt:msA.2019:12r");
+var testUrn3d = new Cite2Urn("urn:cite2:hmt:msA.2019:12r@1,2,3");
+
+// Add a subRef
+testMethod(testCount, testUrn3c, `addSubRef("1,2,3")`, testUrn3c.addSubRef("1,2,3").toString() == testUrn3d);
+
+// Throw an error if `this` is a range-URN.
+try {
+	let newUrn = testUrn2a.addSubRef("1,2,3");
+	message = `In test: Cannot add a SubRef to a range-URN.`;
+	tryToFail(message);
+} catch(error){
+	message = `Correctly failed to addSubRef() to a range-URN: ${error.message}`;
+	catchToPass(message);
+}
+
+// Throw an error if `this` has a null-Selector.
+try {
+	let newUrn = testUrn3b.addSubRef("1,2,3");
+	message = `In test: Cannot add a SubRef to a URN with no Selector.`;
+	tryToFail(message);
+} catch(error){
+	message = `Correctly failed to addSubRef() to a URN with no Selector: ${error.message}`;
+	catchToPass(message);
+}
+
+// Throw an error if `this` has a non-null subRef value.
+try {
+	let newUrn = testUrn3d.addSubRef("4,5,6");
+	message = `In test: Cannot add a SubRef to a URN that already has a SubRef.`;
+	tryToFail(message);
+} catch(error){
+	message = `Correctly failed to addSubRef() to a URN that has a SubRef: ${error.message}`;
+	catchToPass(message);
+}
+
+
+
 // =================================================
 // --- URN Reports ---
 // =================================================

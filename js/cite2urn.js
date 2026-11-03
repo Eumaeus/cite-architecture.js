@@ -378,15 +378,43 @@ class Cite2Urn {
   *
   *@param {String} - selectorString
   *@returns {Cite2Urn}
-**/
+  **/
 	addSelector(selectorString) {
 		if (this.selector) {
-			throw new Cite2UrnError("Cite2Urn must have no selector");
+			throw new Cite2UrnError(`Cite2Urn must have no selector: ${this}`);
 		}
 		let urnStrBase = this.toString();
 		let newUrnStr = `${urnStrBase}${selectorString}`;
 		return new Cite2Urn(newUrnStr);
 	}
+
+  /**
+  *`Cite2Urn.addSubRef(subRefString: String)` - Returns a `Cite2Urn` with 
+  *`subRefString` as the value of its `.subRef` property. Throws a 
+  *`Cite2UrnError` if `this` already has a non-`null` value for its 
+  *`.subRef` property. Throws a `Cite2UrnError` if `this` has a `null` Selector. 
+  *Throws a `Cite2UrnError` if `this.isRange() == true`. Under the urn-matching 
+  *rules for `Cite2Urn` objects, `this` would match the return URN, but the 
+  *return URN does not match `this`.
+  *
+  *@param {String} - subRefString
+  *@returns {Cite2Urn}
+	**/
+	addSubRef(subRefString) {
+		if (!this.selector){
+			throw new Cite2UrnError(`Cannot add a SubRef to a URN that has no Selector: ${this}.`);
+		}
+		if (this.SubRef) {
+			throw new Cite2UrnError(`Cannot add a SubRef to a URN that already has a SubRef: ${this}`);
+		}
+		if (this.isRange()) {
+			throw new Cite2UrnError(`Cannot add a SubRef to a range-URN: ${this}`);
+		}
+		let newUrnStr = `${this}@${subRefString}`;
+
+		return new Cite2Urn(newUrnStr);
+	}
+
 
 
 	// -------------------------------------------
