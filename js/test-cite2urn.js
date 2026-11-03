@@ -481,11 +481,11 @@ testMethod(testCount, testUrn, "equals(String)", testUrn.equals("urn:cite2:hmt:m
 
 testMethod(testCount, testUrn, "equals(String)", !testUrn.equals("urn:cite2:hmt:msA.2019:12r"));
 
-testMethod(testCount, testUrn, "CtsUrn == String", testUrn == "urn:cite2:hmt:msA.2019:12r-13v");
+testMethod(testCount, testUrn, "Cite2Urn == String", testUrn == "urn:cite2:hmt:msA.2019:12r-13v");
 
-testMethod(testCount, testUrn, "CtsUrn == String", !(testUrn == "urn:cite2:hmt:msA.2019:12r"));
+testMethod(testCount, testUrn, "Cite2Urn == String", !(testUrn == "urn:cite2:hmt:msA.2019:12r"));
 
-testMethod(testCount, testUrn, "SHOULD FAIL: CtsUrn == CtsUrn (will never work).", (testUrn == testUrn2), true);
+testMethod(testCount, testUrn, "SHOULD FAIL: Cite2Urn == Cite2Urn (will never work).", (testUrn == testUrn2), true);
 
 var testUrn2 = testUrn;
 
@@ -672,11 +672,36 @@ var testUrn3a = new Cite2Urn("urn:cite2:hmt:msA.2019:12r@1,2,3");
 var testUrn3b = "urn:cite2:hmt:msA.2019:12r";
 
 testMethod(testCount, testUrn3a, "dropSubRef()", testUrn3a.dropSubRef() == testUrn3b );
+testMethod(testCount, testUrn3a, "dropSubRef()", testUrn3a.dropSubRef().equals(testUrn3b) );
 
 testMethod(testCount, testUrn2a, "dropSubRef()", testUrn2a.dropSubRef() == testUrn2b );
+testMethod(testCount, testUrn2a, "dropSubRef()", testUrn2a.dropSubRef().equals(testUrn2b) );
 
 // addSelector()
 targetElement.innerHTML += `<h3>Cite2Urn.addSelector()</h3>`;
+
+// non-null selector in URN should throw an error
+try {
+	const badUrnStr = "urn:cite2:hmt:msA.2019:12r";
+	let badUrn = new Cite2Urn(badUrnStr);
+	let newUrn = badUrn.addSelector("12v");
+	message = `Cite2Urn with non-null selector cannot 'addSelector().`;
+	tryToFail(message);
+} catch(error){
+	message = `Correctly failed to addSelector() with non-null selector in URN: ${error.message}`;
+	catchToPass(message);
+}
+
+// should be able to addSelector()
+var testUrn4a = new Cite2Urn("urn:cite2:hmt:msA.2019:")
+var testUrn4b = new Cite2Urn("urn:cite2:hmt:msA.2019:12v");
+testMethod(testCount, testUrn4a, `addSelector("12v")`, testUrn4a.addSelector("12v").equals(testUrn4b));
+
+// The same buth with string-comparison
+testMethod(testCount, testUrn4a, `addSelector("12v")`, testUrn4a.addSelector("12v").toString() == testUrn4b.toString());
+testMethod(testCount, testUrn4a, `addSelector("12v")`, testUrn4a.addSelector("12v").toString() == testUrn4b);
+
+
 
 // addSubRef()
 targetElement.innerHTML += `<h3>Cite2Urn.addSubRef()</h3>`;

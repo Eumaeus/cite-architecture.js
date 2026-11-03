@@ -368,6 +368,26 @@ class Cite2Urn {
 		return new Cite2Urn(newUrnStr);
 	}
 
+	/**
+	*`Cite2Urn.addSelector(selectorString: String)` - Returns a `Cite2Urn` 
+	*with `selectorString` as the value of its `.selector` property. 
+	*Throws a `Cite2UrnError` if `this` already has a non-`null` value for 
+	*its `.selector` property. Under the urn-matching rules for 
+  *`Cite2Urn` objects, `this` would match the return URN, 
+  *but the return URN does not match `this`.
+  *
+  *@param {String} - selectorString
+  *@returns {Cite2Urn}
+**/
+	addSelector(selectorString) {
+		if (this.selector) {
+			throw new Cite2UrnError("Cite2Urn must have no selector");
+		}
+		let urnStrBase = this.toString();
+		let newUrnStr = `${urnStrBase}${selectorString}`;
+		return new Cite2Urn(newUrnStr);
+	}
+
 
 	// -------------------------------------------
 	// *** `Cite2Urn` Range-specific Manipulation

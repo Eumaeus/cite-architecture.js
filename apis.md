@@ -704,6 +704,8 @@ The `Cite2Urn` class provides the following instance methods. All manipulation m
 
 `Cite2Urn.dropSubRef()` - Returns a `Cite2Urn` identical to `this` but with a `.subRef` property `null`. Under the urn-matching rules for `Cite2Urn` objects, the return URN would match `this`, but `this` does not match the return URN.
 
+<!-- Implemented/Tested to here. -->
+
 `Cite2Urn.addSelector(selectorString: String)` - Returns a `Cite2Urn` with `selectorString` as the value of its `.selector` property. Throws a `Cite2UrnError` if `this` already has a non-`null` value for its `.selector` property. Under the urn-matching rules for `Cite2Urn` objects, `this` would match the return URN, but the return URN does not match `this`.
 
 `Cite2Urn.addSubRef(subRefString: String)` - Returns a `Cite2Urn` with `subRefString` as the value of its `.subRef` property. Throws a `Cite2UrnError` if `this` already has a non-`null` value for its `.subRef` property. Throws a `Cite2UrnError` if `this.isRange() == true`. Under the urn-matching rules for `Cite2Urn` objects, `this` would match the return URN, but the return URN does not match `this`.
