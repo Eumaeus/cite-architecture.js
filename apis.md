@@ -31,10 +31,10 @@ my_ctsUrn = new CtsUrn("urn:cts:greekLit:tlg0012.tlg001.allen:1.1-1.10");
 
 The `CtsUrn` constructor parses and validates a Canonical Text Services (CTS) URN string and exposes the following read-only instance properties:
 
-{`CtsUrn.nid` — Namespace identifier (always "cts", lower-cased).
+`CtsUrn.nid` — Namespace identifier (always "cts", lower-cased).
 
 `CtsUrn.nss` — Namespace-specific string (*e.g.*, "greekLit", "latinLit").
-}
+
 `CtsUrn.textGroup` — Required first component of the bibliographic hierarchy.
 
 `CtsUrn.workId` — Optional second component of the bibliographic hierarchy.
@@ -49,7 +49,7 @@ The `CtsUrn` constructor parses and validates a Canonical Text Services (CTS) UR
 
 `CtsUrn.biblioComponent` — Array of the dot-separated parts of the bibliographic component (in order).
 
-> *Note on CtsUrn sub-referencing:* This JavaScript implementation does not support CTS URN sub-referencing using the @ syntax or bracketed indices (e.g., [1]). Such constructs are not parsed or preserved. 
+> *Note on CtsUrn sub-referencing:* This JavaScript implementation does not support CTS URN sub-referencing using the @ syntax or bracketed indices (e.g., [1]). Such constructs are not parsed or preserved.
 
 All properties are set during construction. The constructor throws a `CtsUrnError` for any invalid input.
 
@@ -135,7 +135,7 @@ The `CtsUrn` class provides the following instance methods. All manipulation met
 
 ---
 
-## CTS Data: The `CtsPassage` Class.
+## CTS Data: The `CtsPassage` Class
 
 A `CtsPassage` unites text-content with a citation. A `CtsPassage` object has two components:
 
@@ -161,7 +161,7 @@ my_ctspassage = CtsPassage.fromString("urn:cts:greekLit:tlg0012.tlg001.allen:1.1
 
 ~~~
 
-### `CtsPassage` Properties.
+### `CtsPassage` Properties
 
 The `CtsPassage` constructor accepts a `CtsUrn` object and a `string` and exposes the following read-only instance properties:
 
@@ -170,7 +170,7 @@ The `CtsPassage` constructor accepts a `CtsUrn` object and a `string` and expose
 
 ### `CtsPassage` Validation
 
-The constructor validates its input `ctsUrn, text` and throws a `CtsPassageError` on failure. 
+The constructor validates its input `ctsUrn, text` and throws a `CtsPassageError` on failure.
 
 - `ctsUrn` must not be a range-urn.
 - The `biblioComponent` of `ctsUrn` must be at the version-level or exemplar-level.
@@ -193,9 +193,9 @@ The `CtsPassage` class provides the following instance methods. The original obj
 
 ---
 
-## CTS Data Retrieval: The `CtsCorpus` Class.
+## CTS Data Retrieval: The `CtsCorpus` Class
 
-A `CtsCorpus` is an Array of `CtsPassage` objects. 
+A `CtsCorpus` is an Array of `CtsPassage` objects.
 
 **The order of the elements in the array is significant.**
 
@@ -216,7 +216,7 @@ Alternatively, you can create a `CtsCorpus` from a string thus:
 ~~~javascript
 
 const cexString = `urn:cts:greekLit:tlg0013.tlg002.fucex:1#Δήμητρ' ἠύκομον, σεμνὴν θεόν, ἄρχομ' ἀείδειν,
-urn:cts:greekLit:tlg0013.tlg002.fucex:2#αὐτὴν ἠδὲ θύγατρα τανύσφυρον, ἣν Ἀιδωνεὺς 
+urn:cts:greekLit:tlg0013.tlg002.fucex:2#αὐτὴν ἠδὲ θύγατρα τανύσφυρον, ἣν Ἀιδωνεὺς
 urn:cts:greekLit:tlg0013.tlg002.fucex:3#ἥρπαξεν, δῶκεν δὲ βαρύκτυπος εὐρύοπα Ζεύς,`
 
 const demeterCorpus = CtsCorpus.fromString(cexString, "#");
@@ -225,7 +225,7 @@ const demeterCorpus = CtsCorpus.fromString(cexString, "#");
 
 ### `CtsCorpus` Validation
 
-The constructor validates its input `Array[CtsPassage]` and throws a `CtsCorpusError` on failure. 
+The constructor validates its input `Array[CtsPassage]` and throws a `CtsCorpusError` on failure.
 
 For validation purposes:
 
@@ -237,8 +237,7 @@ For validation purposes:
 - Every passage in the corpus must be a node-level (atomic) citation: for any two distinct passages `u1` and `u2` in the corpus, `u1.passageContains(u2)` must be `false`. (In other words, no passage citation in the corpus may hierarchically contain another passage citation in the same corpus.)
 - The relative order of passages within each text block is assumed to reflect the canonical reading order of the source text. This assumption cannot be automatically validated and is the responsibility of the creator of the corpus.
 
-
-### `CtsCorpus` Properties.
+### `CtsCorpus` Properties
 
 The `CtsCorpus` constructor accepts an `Array[CtsPassage]` and exposes the following read-only instance properties:
 
@@ -252,7 +251,7 @@ The `CtsCorpus` constructor accepts an `Array[CtsPassage]` and exposes the follo
 
 `CtsCorpus.summary` - a String summary stating that this is a `CtsCorpus`, its size, and the URN and a portion of the text of the first passage in the corpus.
 
-### `CtsCorpus` Methods.
+### `CtsCorpus` Methods
 
 The `CtsCorpus` class provides the following instance methods. All manipulation methods return new `CtsCorpus` instances (the original object is never mutated). Methods that cannot succeed throw a `CtsCorpusError` with a descriptive message.
 
@@ -264,7 +263,7 @@ The `CtsCorpus` class provides the following instance methods. All manipulation 
 
 #### `CtsCorpus` Assessing Contents
 
-`CtsCorpus.hasText(urn: CtsUrn)`: Returns `true` if the text identified by `urn` is represented by any passage in the corpus. `urn` may contain a passage-component, which is ignored by this function. 
+`CtsCorpus.hasText(urn: CtsUrn)`: Returns `true` if the text identified by `urn` is represented by any passage in the corpus. `urn` may contain a passage-component, which is ignored by this function.
 
 `CtsCorpus.getValidReff(urn?: CtsUrn)` - Returns an `Array[CtsUrn]`. With no argument → every passage URN in the corpus (corpus order). With a `CtsUrn` argument → only those passage URNs for which `urn.isCongruentWith(corpusPassageUrn)` is true (directed hierarchical prefix-matching on both the bibliographic component and the passage component). When the argument is a range, the result is the contiguous slice between the first and last matching nodes *within each text*.
 
@@ -312,7 +311,7 @@ The `CtsCorpus` class provides the following instance methods. All manipulation 
 
 #### `CtsCorpus` Browsing a Corpus
 
-`CtsCorpus.slideRange(urn:CtsUrn, step:Int)` - Returns a range-`CtsUrn`. Based on the start- and end-passages of the given range-urn, return a URN identifying a range whose starting passage and ending passage are `step` passages forward or backward. A positive `step` moves forward, toward the end of the corpus; a negative `step` moves backwards, toward the beginning of the corpus. If corpus `this` contains more than one text, `.slideRange()` will not move beyond the text identified by the parameter urn. 
+`CtsCorpus.slideRange(urn:CtsUrn, step:Int)` - Returns a range-`CtsUrn`. Based on the start- and end-passages of the given range-urn, return a URN identifying a range whose starting passage and ending passage are `step` passages forward or backward. A positive `step` moves forward, toward the end of the corpus; a negative `step` moves backwards, toward the beginning of the corpus. If corpus `this` contains more than one text, `.slideRange()` will not move beyond the text identified by the parameter urn.
 
 If the "step"  would move the *end* of the range beyond the end of the text, returns a smaller "window", whose last passage is the last passage of the text in this corpus. If the "step" would move the *start* of the range beyond the end of the requested text,  returns `null`.
 
@@ -322,7 +321,7 @@ If the "step" would move the *start* of the range beyond the first passage of th
 
 `CtsCorpus.pageBackward(urn)` - Uses `Cts.slideRange()` to deliver a `CtsUrn` for the previous "page" of passages in a text. That is, if `urn` points to N-passages, returns a URN to the previous group of N passages. If there are not N passages between the passages pointed to by the parameter URN and the beginning of the text, uses the same logic as `.slideRange()`. Returns `null` if there is no next page to point to.
 
-`CtsCorpus.changeContext(urn: CtsUrn, after: {Int}, before?: {Int}` - Given a `CtsUrn` identifying a chunk of a corpus, returns a range-`CtsUrn` a larger or smaller chunk. The `after` parameter determines how many passages will be added to the end of the URN (positive value) or subtracted from it (negative value). The `before` parameter determines how many will be added (positive values) or subtracted (negative values) from the beginning of the URN. Limited by the bounds of the text. Never returns `null`. At the extreme of reducing context, returns a single-passage URN. At the extremes of expanding context, returns a range identifying the whole text. 
+`CtsCorpus.changeContext(urn: CtsUrn, after: {Int}, before?: {Int}` - Given a `CtsUrn` identifying a chunk of a corpus, returns a range-`CtsUrn` a larger or smaller chunk. The `after` parameter determines how many passages will be added to the end of the URN (positive value) or subtracted from it (negative value). The `before` parameter determines how many will be added (positive values) or subtracted (negative values) from the beginning of the URN. Limited by the bounds of the text. Never returns `null`. At the extreme of reducing context, returns a single-passage URN. At the extremes of expanding context, returns a range identifying the whole text.
 
 ---
 
@@ -330,10 +329,9 @@ If the "step" would move the *start* of the range beyond the first passage of th
 
 The `CtsCatalogEntry` class provides metadata for one text. `CtsCatalog` can contain one or more `CtsCatalogEntry` objects.
 
-
 ### The `CtsCatalogEntry` Class: Construction & Validation
 
-A `CtsCatalogEntry` 
+A `CtsCatalogEntry`
 
 A CTS Catalog Entry has 8 properties.
 
@@ -364,10 +362,9 @@ The `CtsCatalogEntry` constructor a Catalog Entry object and exposes the followi
 - `CtsCatalogEntry.groupName` - A `String` giving a description to the `groupName` component of the `CtsUrn`.
 - `CtsCatalogEntry.workTitle` - A `String` giving a description to the `workid` component of the `CtsUrn`.
 - `CtsCatalogEntry.versionLabel` - A `String` giving a description to the `version` component of the `CtsUrn`. May be `null`.
-- `CtsCatalogEntry.exemplarLabel` - A `String` giving a description to the `exemplar` component of the `CtsUrn`. May be `null`. 
+- `CtsCatalogEntry.exemplarLabel` - A `String` giving a description to the `exemplar` component of the `CtsUrn`. May be `null`.
 - `CtsCatalogEntry.online` - A `Boolean`. Meaningful only in the context of a `CtsCatalog`: `true` if the text named by the entry is present in the catalog.
 - `CtsCatalogEntry.lang` - The ISO 639-2 3-letter language code describing the principal language of the text.
-
 
 ### `CtsCatalogEntry` Methods
 
@@ -435,15 +432,15 @@ urn:cts:croala:kunicr.ilias.croala_ohco2:#book/line#Kunić, Rajmund#Ilias#Latin.
 urn:cts:greekLit:tlg0012.tlg001.mendes:1.1#Canta-me, ó deusa, do Peleio Aquiles
 urn:cts:greekLit:tlg0012.tlg001.mendes:1.2#A ira tenaz, que, lutuosa aos Gregos,
 urn:cts:greekLit:tlg0012.tlg001.mendes:1.3#Verdes no Orco lançou mil fortes almas,
-urn:cts:greekLit:tlg0012.tlg001.allen:1.1#Μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος 
-urn:cts:greekLit:tlg0012.tlg001.allen:1.2#οὐλομένην, ἣ μυρί᾽ Ἀχαιοῖς ἄλγε᾽ ἔθηκε, 
-urn:cts:greekLit:tlg0012.tlg001.allen:1.3#πολλὰς δ᾽ ἰφθίμους ψυχὰς Ἄϊδι προΐαψεν 
+urn:cts:greekLit:tlg0012.tlg001.allen:1.1#Μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος
+urn:cts:greekLit:tlg0012.tlg001.allen:1.2#οὐλομένην, ἣ μυρί᾽ Ἀχαιοῖς ἄλγε᾽ ἔθηκε,
+urn:cts:greekLit:tlg0012.tlg001.allen:1.3#πολλὰς δ᾽ ἰφθίμους ψυχὰς Ἄϊδι προΐαψεν
 
 `);
 
 ~~~
 
-### `CtsLibrary` Properties.
+### `CtsLibrary` Properties
 
 The `CtsLibrary` constructor accepts an `Array[CtsCatalogEntry]` and a `CtsCorpus` object:
 
@@ -452,7 +449,7 @@ The `CtsLibrary` constructor accepts an `Array[CtsCatalogEntry]` and a `CtsCorpu
 
 ### `CtsLibrary` Validation
 
-The constructor validates its input `catalogEntries, ctsCorpus` and throws a `CtsLibraryError` on failure. 
+The constructor validates its input `catalogEntries, ctsCorpus` and throws a `CtsLibraryError` on failure.
 
 - The `CtsCatalogEntry` objects in `.catalog` must be unique according to `CtsCatalogEntry.equals()`, which tests URNs only.
 - If, for any catalog entry, `CtsCatalogEntry.online` is `true`, at least one passage of text in the corpus must represent that text using exact bibliographic equality after `.dropPassage()`.
@@ -460,78 +457,79 @@ The constructor validates its input `catalogEntries, ctsCorpus` and throws a `Ct
 
 ### `CtsLibrary` Methods
 
-All instances of `CtsLibrary` are immutable. Methods that return a `CtsLibrary` return a new instance. Methods that cannot succeed throw a `CtsLibraryError`. 
+All instances of `CtsLibrary` are immutable. Methods that return a `CtsLibrary` return a new instance. Methods that cannot succeed throw a `CtsLibraryError`.
 
-**Construction & Serialization**
+#### Construction & Serialization
 
 `CtsLibrary.toString( delimiter {String} = "#")` - Serializes the `CtsLibrary` to a string. The `.catalog` is serialized with a block-header-line, `#!ctscatalog`, followed immediately by a header-line…
 
-	#!ctscatalog
-	urn#citationScheme#groupName#workTitle#versionLabel#exemplarLabel#online#lang
-	[ … CtsCatalogEntry string-serializations … ]
+~~~tsv
+#!ctscatalog
+urn#citationScheme#groupName#workTitle#versionLabel#exemplarLabel#online#lang
+[ … CtsCatalogEntry string-serializations … ]
 
 followed immediately by each `CtsCatalogEntry` on one line. A blank line follows. Then a `#!ctsdata` header, followed immediately by the string serialization of the `.corpus`:
 
-	#!ctsdata
-	[ … CtsPassage string-serializations … ]
+#!ctsdata
+[ … CtsPassage string-serializations … ]
+~~~
 
 `CtsLibrary.fromCex( cexString {String}, delimiter {String} = "#")` - Constructs a new `CtsLibrary` from a `String`. Reads a `String` by line. Looks for one-or-more block of catalog-data, marked by the header `#!ctscatalog` and followed immediately by string-representations of `CtsCatalogEntry` objects. These are aggregated into the `CtsLibrary.catalog` property. Looks for one-or-more block of CTS-passage data, marked by the header `#!ctsdata` followed immediately by lines representing serializations of `CtsPassage` objects. Aggregates those into the `CtsLibrary.corpus` property. Ignores other content, blank lines, or comments beginning `//` in `cexString`.
 
 In the case of multiple `#!ctscatalog` blocks in the source CEX file, the resulting `CtsLibrary.catalog` will be the union of all blocks. In the case of duplicate entries across `#!ctscatalog` blocks, where `first_ctsCatalogEntry.equals(second_ctsCatalogEntry)`, the second will be discarded. The `.online` property of any `CtsCatalogEntry` will be set `true` if that text is represented by any passage in the new `.corpus`. Entries that remain unrepresented in the final corpus keep (or are set to) `.online = false`. The resulting object is then validated by the normal constructor rules.
 
-Passages across multiple `#!ctsdata` blocks will be included in the new library's `.corpus`. If, however, two `#!ctsdata` blocks contain passages of the exact same text (bibliographic equality after `.dropPassage()`), the constructor throws a `CtsLibraryError`. 
+Passages across multiple `#!ctsdata` blocks will be included in the new library's `.corpus`. If, however, two `#!ctsdata` blocks contain passages of the exact same text (bibliographic equality after `.dropPassage()`), the constructor throws a `CtsLibraryError`.
 
 > The reason for this is that text-order is preserved in a CEX text by order of passages as they appear in a `#!ctsdata` block. With a single text's passage appearing in two discrete blocks, there is no way to determine and preserve their canonical order.
 
 #### `CtsLibrary` Catalog Accessors**
 
-`CtsLibrary.onlineTexts()` - Returns an `Array[CtsCatalogEntry]` for all texts whose catalog entries have `.online == true`. 
+`CtsLibrary.onlineTexts()` - Returns an `Array[CtsCatalogEntry]` for all texts whose catalog entries have `.online == true`.
 
-`CtsLibrary.offlineTexts()` - Returns an `Array[CtsCatalogEntry]` for all texts whose catalog entries have `.online == false`. 
+`CtsLibrary.offlineTexts()` - Returns an `Array[CtsCatalogEntry]` for all texts whose catalog entries have `.online == false`.
 
 `CtsLibrary.sizeOfText( urn {CtsUrn})` - Returns an `Int`, the number of passages present for the text identified by `urn` in `this.corpus`. Uses `this.corpus.getValidReff()` for matching. The bibliographic level of `urn`, whether it is a range, or the presence of deeper passage components will affect the reported size. Throws `CtsLibraryError` if `urn` returns no matches.
 
 #### `CtsLibrary` Subsetting / Retrieval
 
-`CtsLibrary.entryForUrn(urn: CtsUrn)` 
+`CtsLibrary.entryForUrn(urn: CtsUrn)`
 Returns the single `CtsCatalogEntry` whose `.ctsUrn` exactly matches the bibliographic component of `urn` (i.e. `entry.ctsUrn.biblMatches(urn)` after any passage component is dropped). Throws `CtsLibraryError` if no such entry exists in `this.catalog`.
 
-`CtsLibrary.entriesForCorpus(corpus: CtsCorpus)`  
-Returns an `Array[CtsCatalogEntry]` containing the entry for every distinct text present in the supplied `corpus` (exact bibliographic match via `biblMatches`).  
+`CtsLibrary.entriesForCorpus(corpus: CtsCorpus)`
+Returns an `Array[CtsCatalogEntry]` containing the entry for every distinct text present in the supplied `corpus` (exact bibliographic match via `biblMatches`).
 Throws `CtsLibraryError` if any text in `corpus` lacks a corresponding entry in `this.catalog`.
 
-`CtsLibrary.entriesForUrns(urns: Array[CtsUrn])`  
+`CtsLibrary.entriesForUrns(urns: Array[CtsUrn])`
 Same as `entriesForCorpus`, but the texts are those identified by the supplied array of URNs.
 
-`CtsLibrary.libraryFromUrn(urn: CtsUrn)`  
+`CtsLibrary.libraryFromUrn(urn: CtsUrn)`
 Returns a new `CtsLibrary` whose contents are limited to the texts described by `urn`.
 
-- New corpus = `this.corpus.getText(urn)` (i.e. every passage for which `urn.isCongruentWith(passage.ctsUrn)`).  
-- New catalog = every entry in `this.catalog` for which `urn.isCongruentWith(entry.ctsUrn)` (hierarchical, so a work-level filter retains all its versions/exemplars).  
-- For each retained entry, `.online` is set to `true` if and only if the new corpus contains at least one passage whose bibliographic component equals `entry.ctsUrn`; otherwise `.online` is set to `false`.  
+- New corpus = `this.corpus.getText(urn)` (i.e. every passage for which `urn.isCongruentWith(passage.ctsUrn)`).
+- New catalog = every entry in `this.catalog` for which `urn.isCongruentWith(entry.ctsUrn)` (hierarchical, so a work-level filter retains all its versions/exemplars).
+- For each retained entry, `.online` is set to `true` if and only if the new corpus contains at least one passage whose bibliographic component equals `entry.ctsUrn`; otherwise `.online` is set to `false`.
 
 Throws `CtsLibraryError` if the resulting corpus is empty (i.e. `urn` matches nothing).
 
-`CtsLibrary.libraryFromUrns(urns: Array[CtsUrn])`  
+`CtsLibrary.libraryFromUrns(urns: Array[CtsUrn])`
 Identical to `libraryFromUrn`, but the new corpus is the union of `getText` results for every URN in the array, and the catalog retains every entry congruent with *any* of the filter URNs. Online flags are recomputed against the unioned corpus. Throws `CtsLibraryError` if any URN in urns lacks a corresponding entry in this.catalog.
 
-`CtsLibrary.libraryFromCorpus(corpus: CtsCorpus)`  
+`CtsLibrary.libraryFromCorpus(corpus: CtsCorpus)`
 Returns a new `CtsLibrary` that pairs the supplied `corpus` with the catalog entries that describe its texts. Throws `CtsLibraryError` if any URN in urns lacks a corresponding entry in this.catalog.
 
-- New corpus = the supplied `corpus` (assumed to be a subset; no further filtering).  
-- New catalog = the entries obtained by `this.entriesForCorpus(corpus)` (exact match).  
-- Every retained entry has `.online = true` (because the texts are present by construction).  
+- New corpus = the supplied `corpus` (assumed to be a subset; no further filtering).
+- New catalog = the entries obtained by `this.entriesForCorpus(corpus)` (exact match).
+- Every retained entry has `.online = true` (because the texts are present by construction).
 
 Throws `CtsLibraryError` if any text in the supplied corpus lacks a catalog entry in `this.catalog`.
 
-
-## CITE Data: The `Cite2Urn` Class 
+## CITE Data: The `Cite2Urn` Class
 
 A CITE2 URN is a machine-actionable identifier for *identification and retrieval of objects in a versioned collection of objects that share a defined set of properties; the collection may be ordered or unordered.*
 
 This library offers functions for working with CITE2 URNs.
 
-CITE2 URNs have 5 components delimited by `':'`: 
+CITE2 URNs have 5 components delimited by `':'`:
 
 `urn:cite2:<namespace>:<collection-component>:<object-component>`
 
@@ -539,7 +537,7 @@ The `collection-component` consists of three parts:
 
 - a required `collection-identifier`,
 - an optional `version-identifier`,
-- an optional `property-identifier`. 
+- an optional `property-identifier`.
 
 These identifiers are delimited by a period, '.'. If there is a second delimited identifier, it must be the `version-identifier`. That is, there may only be a `property-identifier` if there is also a `version-identifier.`
 
@@ -559,7 +557,7 @@ The `object-component` is optional, but if present it consists of:
 - There are no sub-references on range-URNs.
 - There are no sub-references on `Cite2Urns` that include a `property-identifier`.
 
-> Note 2: There are no sub-references on range-URNs because their presence would require that all possible sub-references to an object in a given collection be discrete and themselves in an established sequence. 
+> Note 2: There are no sub-references on range-URNs because their presence would require that all possible sub-references to an object in a given collection be discrete and themselves in an established sequence.
 
 This library implements this with the `Cite2Urn` class.
 
@@ -659,7 +657,7 @@ The `Cite2Urn` class provides the following instance methods. All manipulation m
 
 `Cite2Urn.matches(other: Cite2Urn)` — Returns `true` if and only if `this` identifies a set of objects that includes every object identified by `other` (i.e., `other` is “contained by” or “more specific than or equal to” `this`), under the hierarchical rules below. The test is directional.
 
-**Algorithm**
+##### Algorithm
 
 1. If `this.nss !== other.nss` → `false`.
 2. Let `Aparts = this.collectionComponent` and `Bparts = other.collectionComponent`.
@@ -667,14 +665,14 @@ The `Cite2Urn` class provides the following instance methods. All manipulation m
    - (Consequently a URN that includes a `propertyId` can only match another URN that has the identical `propertyId`; a version-level URN matches any property of that version; a collection-level URN matches any version or property of that collection.)
 3. Object-component rules (applied only after the collection hierarchy has matched):
 
-   - If `this` has no selector (`!this.hasSelector()`) → `true`  
+   - If `this` has no selector (`!this.hasSelector()`) → `true`
      (a pure collection/version/property URN matches any object belonging to that collection hierarchy).
 
    - If `other` is a range and `this` is *not* a range → `false`.
 
    - If `this` is a range:
      - If `other` is also a range → `true` only when the two selectors are identical strings (including both endpoints).
-     - If `other` is not a range → `true` when `other.selector` equals either the start or the end object-selector of `this` (any `subRef` on `other` is ignored).  
+     - If `other` is not a range → `true` when `other.selector` equals either the start or the end object-selector of `this` (any `subRef` on `other` is ignored).
        (A range-URN therefore “matches” its two endpoints; it does not claim to match arbitrary interior points, because pure URN syntax carries no ordering information.)
 
    - If neither side is a range:
@@ -685,7 +683,7 @@ The `Cite2Urn` class provides the following instance methods. All manipulation m
 
 4. Otherwise → `false`.
 
-**Notes / consequences**
+##### Notes / consequences
 
 - `u.matches(u)` is always true.
 - `u.dropSelector().matches(u)` is true; the converse is false.
@@ -704,20 +702,19 @@ The `Cite2Urn` class provides the following instance methods. All manipulation m
 
 `Cite2Urn.dropSubRef()` - Returns a `Cite2Urn` identical to `this` but with a `.subRef` property `null`. Under the urn-matching rules for `Cite2Urn` objects, the return URN would match `this`, but `this` does not match the return URN.
 
-
 `Cite2Urn.addSelector(selectorString: String)` - Returns a `Cite2Urn` with `selectorString` as the value of its `.selector` property. Throws a `Cite2UrnError` if `this` already has a non-`null` value for its `.selector` property. Under the urn-matching rules for `Cite2Urn` objects, `this` would match the return URN, but the return URN does not match `this`.
 
-<!-- Implemented/Tested to here. -->
 
 `Cite2Urn.addSubRef(subRefString: String)` - Returns a `Cite2Urn` with `subRefString` as the value of its `.subRef` property. Throws a `Cite2UrnError` if `this` already has a non-`null` value for its `.subRef` property. Throws a `Cite2UrnError` if `this` has a `null` Selector. Throws a `Cite2UrnError` if `this.isRange() == true`. Under the urn-matching rules for `Cite2Urn` objects, `this` would match the return URN, but the return URN does not match `this`.
 
+<!-- Implemented/Tested to here. -->
 
 #### `Cite2Urn` Range-specific Manipulation
 
-`Cite2Urn.splitRange()` - Returns an `Array[Cite2Urn]` consisting of two `Cite2Urn` object-urns identifying the first and last objects in the range identified by `this`. Splits `this.selector` at the hyphen-character to get the `.selector` values for the two URNs of the return Array.
+`Cite2Urn.splitRange()` - Returns an `Array[Cite2Urn]` consisting of two `Cite2Urn` object-urns identifying the first and last objects in the range identified by `this`. Splits `this.selector` at the hyphen-character to get the `.selector` values for the two URNs of the return Array. Throws a `Cite2UrnError` if `this` is not a range-URN.
 
-`Cite2Urn.rangeFrom` / `Cite2Urn.rangeStart()` - Returns a `Cite2Urn` pointing to the starting object of a range of objects identified by a range-URN. The equivalent of `this.splitRange()[0]`. Throws a `Cite2UrnError` if `this.isRange() != true`. Synonyms provided for historical reasons; `.rangeStart()` is preferred as it makes inclusivity explicit.
+`Cite2Urn.rangeFrom` / `Cite2Urn.rangeStart()` - Returns a `Cite2Urn` pointing to the starting object of a range of objects identified by a range-URN. The equivalent of `this.splitRange()[0]`. Throws a `Cite2UrnError` if `this.isRange() != true`. Synonyms provided for historical reasons; `.rangeStart()` is preferred as it makes inclusivity explicit. Throws a `Cite2UrnError` if `this` is not a range-URN.
 
-`Cite2Urn.rangeTo` / `Cite2Urn.rangeEnd()` -  Returns a `Cite2Urn` pointing to the ending object of a range of objects identified by a range-URN. The equivalent of `this.splitRange()[1]`. Throws a `Cite2UrnError` if `this.isRange() != true`. Synonyms provided for historical reasons; `.rangeEnd()` is preferred as it makes inclusivity explicit.
+`Cite2Urn.rangeTo` / `Cite2Urn.rangeEnd()` -  Returns a `Cite2Urn` pointing to the ending object of a range of objects identified by a range-URN. The equivalent of `this.splitRange()[1]`. Throws a `Cite2UrnError` if `this.isRange() != true`. Synonyms provided for historical reasons; `.rangeEnd()` is preferred as it makes inclusivity explicit. Throws a `Cite2UrnError` if `this` is not a range-URN.
 
 `Cite2Urn.makeRange(other: Cite2Urn)` - Returns a range-`Cite2Urn` by taking the `.selector` property value of `this` and the `.selector` property value of `other`, joining them with a hyphen, and returning a `Cite2Urn` with the resulting hyphenated string as the value of property `.selector`. Any values for property `.subRef` on `this` or `other` are discarded, as range-URNs may not have sub-references. Throws a `Cite2UrnError` if `this` and `other` do not have identical collection-hierarchies. Throws a `Cite2UrnError` if `this` **or** `other` is a range-URN.

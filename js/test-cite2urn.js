@@ -746,6 +746,20 @@ try {
 }
 
 
+// =================================================
+// --- Range-specific Manipulation --
+// =================================================
+
+targetElement.innerHTML += `<h2>Range-Specific Manipulation</h2>`;
+
+// splitRange()
+
+// rangeFrom() / rangeStart()
+
+// rangeTo() / rangeEnd()
+
+// makeRange()
+
 
 // =================================================
 // --- URN Reports ---
